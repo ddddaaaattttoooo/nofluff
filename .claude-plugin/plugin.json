@@ -1,0 +1,10 @@
+{
+  "name": "nofluff",
+  "version": "1.0.0",
+  "description": "Cuts Claude's output tokens. Short answers, short code, same quality. No filler.",
+  "author": { "name": "Dato Datukishvili", "url": "https://github.com/ddddaaaattttoooo" },
+  "homepage": "https://github.com/ddddaaaattttoooo/nofluff",
+  "repository": "https://github.com/ddddaaaattttoooo/nofluff",
+  "license": "MIT",
+  "keywords": ["tokens", "concise", "terse", "caveman", "short", "cost"]
+}

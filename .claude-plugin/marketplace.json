@@ -1,0 +1,12 @@
+{
+  "name": "nofluff",
+  "owner": { "name": "Dato Datukishvili", "url": "https://github.com/ddddaaaattttoooo" },
+  "plugins": [
+    {
+      "name": "nofluff",
+      "source": "./",
+      "description": "Cuts Claude's output tokens. Short answers, short code, same quality.",
+      "version": "1.0.0"
+    }
+  ]
+}
