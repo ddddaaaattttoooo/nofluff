@@ -2,7 +2,7 @@
   <rect width="1200" height="360" fill="#0b0b0b"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
     <text x="600" y="150" text-anchor="middle" font-size="104" font-weight="700" fill="#f5f5f5">nofluff</text>
-    <text x="600" y="210" text-anchor="middle" font-size="30" fill="#9a9a9a">say less · do the same</text>
+    <text x="600" y="210" text-anchor="middle" font-size="30" fill="#9a9a9a">No bluff. No fluff.</text>
     <g font-size="22">
       <text x="300" y="285" text-anchor="middle" fill="#5a5a5a"><tspan text-decoration="line-through">Great question! Here's how you…</tspan></text>
       <text x="600" y="285" text-anchor="middle" fill="#5a5a5a">→</text>

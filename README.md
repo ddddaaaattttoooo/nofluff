@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" width="820" alt="nofluff: say less, do the same">
+  <img src="assets/banner.svg" width="820" alt="nofluff: No bluff. No fluff.">
 </p>
 
 <p align="center">
