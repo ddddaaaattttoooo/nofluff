@@ -1,6 +1,6 @@
-<h1 align="center">nofluff</h1>
-
-<h3 align="center"><i>Say less. Do the same.</i></h3>
+<p align="center">
+  <img src="assets/banner.svg" width="820" alt="nofluff: say less, do the same">
+</p>
 
 <p align="center">
 A Claude Code plugin that cuts Claude's output tokens: short answers, small diffs, no filler.<br>
