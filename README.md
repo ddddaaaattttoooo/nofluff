@@ -1,6 +1,11 @@
-# nofluff
+<h1 align="center">nofluff</h1>
 
-Claude Code plugin. Fewer output tokens. Same quality.
+<h3 align="center"><i>Say less. Do the same.</i></h3>
+
+<p align="center">
+A Claude Code plugin that cuts Claude's output tokens: short answers, small diffs, no filler.<br>
+The work stays just as good. Only the padding goes.
+</p>
 
 <p align="center">
   <a href="#install"><img src="https://img.shields.io/badge/Install-plugin-222222?style=for-the-badge&logo=github&logoColor=white" alt="Install nofluff"></a>
@@ -8,37 +13,78 @@ Claude Code plugin. Fewer output tokens. Same quality.
   <a href="https://discord.gg/gr4uwUyYTG"><img alt="Join the Discord" src="https://img.shields.io/badge/Join-on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" /></a>
 </p>
 
-- Answer first. No preamble, no recap, no "hope this helps".
-- Short code: diffs, not whole files.
-- Safety warnings always kept.
-- English or your own language. No language-switching tricks.
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.0.0-black?style=flat-square" alt="version 1.0.0">
+  <img src="https://img.shields.io/badge/license-MIT-black?style=flat-square" alt="MIT license">
+  <img src="https://img.shields.io/badge/Claude%20Code-plugin-black?style=flat-square" alt="Claude Code plugin">
+</p>
+
+---
+
+## Before / after
+
+<table>
+<tr><th>Normal</th><th>nofluff</th></tr>
+<tr>
+<td>
+
+Great question! To undo your last commit while keeping your changes, you can use `git reset` with the `--soft` flag. Here's the command:
+
+```
+git reset --soft HEAD~1
+```
+
+This moves HEAD back one commit, and your changes stay staged. Let me know if you need anything else!
+
+</td>
+<td>
+
+```
+git reset --soft HEAD~1
+```
+
+</td>
+</tr>
+</table>
+
+## What it does
+
+- **Answer first.** No intro, recap, sign-off or "hope this helps".
+- **One best option**, with the exact command, value or path.
+- **Small code changes:** minimal diffs, not whole files.
+- **Never cuts what matters:** correctness, tests and safety warnings stay.
+- **Your language.** English or whatever you write in. No switching languages to save tokens.
 
 ## Install
+
 ```
 /plugin marketplace add ddddaaaattttoooo/nofluff
 /plugin install nofluff@nofluff
 ```
-Restart Claude Code. On by default (`full`).
+
+Restart Claude Code. It starts on `full`.
 
 ## Modes
-```
-/nofluff lite    # short, normal grammar
-/nofluff full    # fragments, no filler (default)
-/nofluff ultra   # symbols, 1 line
-/nofluff off     # normal Claude
-/nofluff         # show mode
-```
 
-## Example
-**Normal:** "Great question! To undo your last commit while keeping your changes, you can use git reset with the soft flag. Here's the command: ... This will move HEAD back one commit ... Let me know if you need anything else!"
+| Command | Style |
+|---|---|
+| `/nofluff lite` | Short plain sentences, three at most |
+| `/nofluff full` | Fragments, no filler, 1–2 lines of prose *(default)* |
+| `/nofluff ultra` | Symbols and abbreviations, one line of prose |
+| `/nofluff off` | Normal Claude |
+| `/nofluff` | Show the current mode |
 
-**nofluff:** `git reset --soft HEAD~1`
+The mode is saved in `~/.claude/nofluff-mode` and stays across sessions.
 
 ## How it works
-- `SessionStart` hook loads the rules.
-- `UserPromptSubmit` hook adds a one-line reminder each turn (~3 tokens) so it doesn't drift.
-- Mode saved in `~/.claude/nofluff-mode`.
-- Also ships a `nofluff` skill and output style (`/output-style nofluff`).
+
+| Part | Job |
+|---|---|
+| `SessionStart` hook | Loads the rules (under 50 words) |
+| `UserPromptSubmit` hook | A few-token reminder each turn, so long sessions don't drift |
+| `nofluff` skill | Kicks in when you say "be short", "save tokens", "tldr" |
+| `nofluff` output style | Same rules as an output style (`/output-style nofluff`) |
 
 ## License
-MIT
+
+[MIT](LICENSE) © Dato Datukishvili
