@@ -76,6 +76,16 @@ Restart Claude Code. It starts on `full`.
 
 The mode is saved in `~/.claude/nofluff-mode` and stays across sessions.
 
+## Other AI tools
+
+The rules are plain text, so they work anywhere that takes custom instructions (no `/nofluff` modes there).
+
+| Tool | Copy | To |
+|---|---|---|
+| Codex, opencode, Cursor, Zed, Antigravity | [`rules/AGENTS.md`](rules/AGENTS.md) | `AGENTS.md` in your project (Antigravity, all projects: `~/.gemini/AGENTS.md`) |
+| GitHub Copilot | [`rules/copilot-instructions.md`](rules/copilot-instructions.md) | `.github/copilot-instructions.md` |
+| ChatGPT and other chat apps | [`rules/prompt.txt`](rules/prompt.txt) | Custom instructions / system prompt |
+
 ## How it works
 
 | Part | Job |
