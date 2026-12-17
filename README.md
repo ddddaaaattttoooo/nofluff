@@ -8,15 +8,15 @@ The work stays just as good. Only the padding goes.
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/badge/Install-plugin-222222?style=for-the-badge&logo=github&logoColor=white" alt="Install nofluff"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/Install-plugin-FF4D2E?style=for-the-badge&logo=github&logoColor=white" alt="Install nofluff"></a>
   <a href="https://ko-fi.com/ddddaaaattttoooo"><img src="https://img.shields.io/badge/Support-on%20Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Support nofluff on Ko-fi"></a>
   <a href="https://discord.gg/gr4uwUyYTG"><img alt="Join the Discord" src="https://img.shields.io/badge/Join-on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" /></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-black?style=flat-square" alt="version 1.0.0">
-  <img src="https://img.shields.io/badge/license-MIT-black?style=flat-square" alt="MIT license">
-  <img src="https://img.shields.io/badge/Claude%20Code-plugin-black?style=flat-square" alt="Claude Code plugin">
+  <img src="https://img.shields.io/badge/version-1.0.0-161616?style=flat-square" alt="version 1.0.0">
+  <img src="https://img.shields.io/badge/license-MIT-161616?style=flat-square" alt="MIT license">
+  <img src="https://img.shields.io/badge/Claude%20Code-plugin-FF4D2E?style=flat-square" alt="Claude Code plugin">
 </p>
 
 ---

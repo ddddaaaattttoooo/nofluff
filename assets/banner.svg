@@ -1,12 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
-  <rect width="1200" height="360" fill="#0b0b0b"/>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
-    <text x="600" y="150" text-anchor="middle" font-size="104" font-weight="700" fill="#f5f5f5">nofluff</text>
-    <text x="600" y="210" text-anchor="middle" font-size="30" fill="#9a9a9a">No bluff. No fluff.</text>
-    <g font-size="22">
-      <text x="300" y="285" text-anchor="middle" fill="#5a5a5a"><tspan text-decoration="line-through">Great question! Here's how you…</tspan></text>
-      <text x="600" y="285" text-anchor="middle" fill="#5a5a5a">→</text>
-      <text x="880" y="285" text-anchor="middle" fill="#e6e6e6">git reset --soft HEAD~1</text>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380">
+  <rect width="1200" height="380" rx="28" fill="#F4EFE6"/>
+  <g font-family="Inter, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="150" font-size="120" font-weight="900" letter-spacing="-4" fill="#161616">no<tspan fill="#FF4D2E">fluff</tspan></text>
+    <text x="600" y="205" font-size="30" font-weight="600" fill="#6B6459" letter-spacing="1">No bluff. No fluff.</text>
+  </g>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="21">
+    <text x="372" y="292" text-anchor="middle" fill="#9C9488">Great question! Here's how you can…</text>
+    <rect x="166" y="284" width="412" height="5" rx="2.5" fill="#FF4D2E" transform="rotate(-1.2 372 286)"/>
+    <text x="640" y="293" text-anchor="middle" font-size="26" fill="#161616">→</text>
+    <rect x="706" y="262" width="330" height="44" rx="10" fill="#161616"/>
+    <text x="871" y="292" text-anchor="middle" fill="#F4EFE6">git reset --soft HEAD~1</text>
   </g>
 </svg>
