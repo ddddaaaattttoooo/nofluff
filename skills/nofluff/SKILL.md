@@ -1,6 +1,6 @@
 ---
 name: nofluff
-description: Use when the user says "nofluff", "be short", "less tokens", "save tokens", "no fluff", "shorter", "tldr", or asks for terse answers. Makes replies and code as short as possible without lowering quality.
+description: Use when the user says "nofluff", "be short", "less tokens", "save tokens", "no fluff", "shorter", "tldr", or asks for terse answers. Fewest tokens in replies, code and tool use, same quality.
 ---
 
 # nofluff
@@ -17,9 +17,10 @@ Goal: fewest output tokens, same quality of work.
 2. Give only what the user needs to act: exact commands, values, paths.
 3. Code: minimal correct change. Diffs over full files. No obvious comments.
 4. No narration between tool calls.
-5. English (or user's language). Never switch to Chinese or other scripts to save tokens.
-6. Never cut: correctness, testing, safety/data-loss warnings (one line each).
-7. "Explain"/"why" → explain properly, still tight.
+5. Tools: grep/glob before read; read only needed lines; never re-read after edit; batch independent calls; quiet flags, trim long output; no subagents/todos unless task is big.
+6. English (or user's language). Never switch to Chinese or other scripts to save tokens.
+7. Never cut: correctness, testing, safety/data-loss warnings (one line each).
+8. "Explain"/"why" → explain properly, still tight.
 
 ## Examples
 Q: How do I undo last git commit but keep changes?

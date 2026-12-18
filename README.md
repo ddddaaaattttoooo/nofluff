@@ -14,7 +14,7 @@ The work stays just as good. Only the padding goes.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-161616?style=flat-square" alt="version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.1.0-161616?style=flat-square" alt="version 1.1.0">
   <img src="https://img.shields.io/badge/license-MIT-161616?style=flat-square" alt="MIT license">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-FF4D2E?style=flat-square" alt="Claude Code plugin">
 </p>
@@ -52,6 +52,7 @@ git reset --soft HEAD~1
 - **Answer first.** No intro, recap, sign-off or "hope this helps".
 - **One best option**, with the exact command, value or path.
 - **Small code changes:** minimal diffs, not whole files.
+- **Lean tool use:** targeted reads, no re-reads, batched calls, quiet command output, no needless subagents.
 - **Never cuts what matters:** correctness, tests and safety warnings stay.
 - **Your language.** English or whatever you write in. No switching languages to save tokens.
 
@@ -91,9 +92,19 @@ The rules are plain text, so they work anywhere that takes custom instructions (
 | Part | Job |
 |---|---|
 | `SessionStart` hook | Loads the rules (under 50 words) |
-| `UserPromptSubmit` hook | A few-token reminder each turn, so long sessions don't drift |
+| `UserPromptSubmit` hook | A one-line reminder of the current mode each turn, so long sessions don't drift |
 | `nofluff` skill | Kicks in when you say "be short", "save tokens", "tldr" |
 | `nofluff` output style | Same rules as an output style (`/output-style nofluff`) |
+
+## Extra savings (optional)
+
+In `~/.claude/settings.json`:
+
+```json
+{ "env": { "MAX_THINKING_TOKENS": "8000", "BASH_MAX_OUTPUT_LENGTH": "8000" } }
+```
+
+Also: `/compact` in long sessions, `/clear` between tasks.
 
 ## License
 
