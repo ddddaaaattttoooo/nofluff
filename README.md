@@ -14,7 +14,7 @@ The work stays just as good. Only the padding goes.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.1.0-161616?style=flat-square" alt="version 1.1.0">
+  <img src="https://img.shields.io/badge/version-1.2.0-161616?style=flat-square" alt="version 1.2.0">
   <img src="https://img.shields.io/badge/license-MIT-161616?style=flat-square" alt="MIT license">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-FF4D2E?style=flat-square" alt="Claude Code plugin">
 </p>
@@ -76,6 +76,16 @@ Restart Claude Code. It starts on `full`.
 | `/nofluff` | Show the current mode |
 
 The mode is saved in `~/.claude/nofluff-mode` and stays across sessions.
+
+## Session savings
+
+| Command | Does |
+|---|---|
+| `/nofluff-save` | Writes a tiny handoff note. Then `/clear` and keep going cheaply |
+| `/nofluff-note <fact>` | Remembers a project fact (no fact: Claude picks up to 5) |
+| `/nofluff-forget [all]` | Deletes the handoff (and notes with `all`) |
+
+Notes live in `~/.claude/nofluff/<project>/`, never in your repo, and load at session start (1500 chars max each). Claude suggests `/nofluff-save` + `/clear` when the topic changes or the session gets long.
 
 ## Other AI tools
 
