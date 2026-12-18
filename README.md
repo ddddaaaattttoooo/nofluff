@@ -14,7 +14,7 @@ The work stays just as good. Only the padding goes.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.2.0-161616?style=flat-square" alt="version 1.2.0">
+  <img src="https://img.shields.io/badge/version-1.3.0-161616?style=flat-square" alt="version 1.3.0">
   <img src="https://img.shields.io/badge/license-MIT-161616?style=flat-square" alt="MIT license">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-FF4D2E?style=flat-square" alt="Claude Code plugin">
 </p>
@@ -85,7 +85,7 @@ The mode is saved in `~/.claude/nofluff-mode` and stays across sessions.
 | `/nofluff-note <fact>` | Remembers a project fact (no fact: Claude picks up to 5) |
 | `/nofluff-forget [all]` | Deletes the handoff (and notes with `all`) |
 
-Notes live in `~/.claude/nofluff/<project>/`, never in your repo, and load at session start (1500 chars max each). Claude suggests `/nofluff-save` + `/clear` when the topic changes or the session gets long.
+Notes live in `~/.claude/nofluff/<project>/`, never in your repo, and load at session start (1500 chars max each). Claude suggests `/nofluff-save` + `/clear` when the topic changes, or when the context passes 80k tokens (it's resent with every message, so this is what burns usage limits). Change the threshold with the `NOFLUFF_CTX_WARN` env var.
 
 ## Other AI tools
 

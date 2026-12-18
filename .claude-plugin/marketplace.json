@@ -6,7 +6,7 @@
       "name": "nofluff",
       "source": "./",
       "description": "Cuts Claude's output tokens. Short answers, short code, same quality.",
-      "version": "1.2.0"
+      "version": "1.3.0"
     }
   ]
 }
