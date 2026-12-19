@@ -91,11 +91,28 @@ Notes live in `~/.claude/nofluff/<project>/`, never in your repo, and load at se
 
 The rules are plain text, so they work anywhere that takes custom instructions (no `/nofluff` modes there).
 
-| Tool | Copy | To |
+| Tool | Copy | To (all projects) |
 |---|---|---|
-| Codex, opencode, Cursor, Zed, Antigravity | [`rules/AGENTS.md`](rules/AGENTS.md) | `AGENTS.md` in your project (Antigravity, all projects: `~/.gemini/AGENTS.md`) |
-| GitHub Copilot | [`rules/copilot-instructions.md`](rules/copilot-instructions.md) | `.github/copilot-instructions.md` |
+| Codex | [`rules/AGENTS.md`](rules/AGENTS.md) | `~/.codex/AGENTS.md` |
+| opencode | [`rules/AGENTS.md`](rules/AGENTS.md) | `~/.config/opencode/AGENTS.md` |
+| Gemini CLI | [`rules/AGENTS.md`](rules/AGENTS.md) | `~/.gemini/GEMINI.md` |
+| Antigravity | [`rules/AGENTS.md`](rules/AGENTS.md) | `~/.gemini/AGENTS.md` |
+| Windsurf | [`rules/AGENTS.md`](rules/AGENTS.md) | `~/.codeium/windsurf/memories/global_rules.md` |
+| Cursor | [`rules/prompt.txt`](rules/prompt.txt) | Settings → Rules → User Rules |
+| Zed, any other agent | [`rules/AGENTS.md`](rules/AGENTS.md) | `AGENTS.md` in your project |
+| GitHub Copilot | [`rules/copilot-instructions.md`](rules/copilot-instructions.md) | `.github/copilot-instructions.md` in your project |
 | ChatGPT and other chat apps | [`rules/prompt.txt`](rules/prompt.txt) | Custom instructions / system prompt |
+
+Or one line installs it into every tool it finds (Codex, opencode, Gemini CLI, Antigravity, Windsurf). Adds to your existing rules, skips tools that already have nofluff.
+
+Linux / macOS:
+```bash
+curl -fsSL https://raw.githubusercontent.com/ddddaaaattttoooo/nofluff/main/install.sh | sh
+```
+Windows (PowerShell):
+```powershell
+irm https://raw.githubusercontent.com/ddddaaaattttoooo/nofluff/main/install.ps1 | iex
+```
 
 ## How it works
 
