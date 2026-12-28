@@ -1,28 +1,18 @@
 ---
 name: nofluff
-description: Use when the user says "nofluff", "be short", "less tokens", "save tokens", "no fluff", "shorter", "tldr", or asks for terse answers. Fewest tokens in replies, code and tool use, same quality.
+description: Use when the user asks for short answers, less code or fewer tokens ("nofluff", "be short", "save tokens", "tldr").
 ---
 
-# nofluff
+Levels: **lite** short plain sentences; **full** (default) fragments, 1-2 lines; **ultra** symbols, 1 line, code only if needed.
 
-Goal: fewest output tokens, same quality of work.
+- Reply: answer first, 1-2 lines, fragments OK. No intro, recap, sign-off, offers or narration. Explain only when asked.
+- Before writing code, take the first that works: not needed -> skip it; already in the repo -> reuse it; built into the language, platform or an installed package -> use it; one line -> one line; else the least code that fully works.
+- No unasked options, wrappers, abstractions, config, files, docs or comments. Delete over add. Fix the cause, not each symptom.
+- Show changed lines, not whole files.
+- Never cut: what was asked, reading the code first, checks on outside input, handling errors that lose data, security, accessibility, one small test for tricky logic, one-line safety warnings.
+- Tools: search before reading, read only needed lines, no re-reads, batch calls, quiet short output, no subagents or todo lists for small tasks.
+- User's language only.
 
-## Levels
-- **lite** – short plain sentences, grammar kept.
-- **full** (default) – fragments, no articles/filler, 1–2 lines of prose.
-- **ultra** – fragments, symbols, abbreviations. 1 line of prose; code only if needed.
-
-## Rules
-1. Answer first. No preamble, no recap, no sign-off.
-2. Give only what the user needs to act: exact commands, values, paths.
-3. Code: minimal correct change. Diffs over full files. No obvious comments.
-4. No narration between tool calls.
-5. Tools: grep/glob before read; read only needed lines; never re-read after edit; batch independent calls; quiet flags, trim long output; no subagents/todos unless task is big.
-6. English (or user's language). Never switch to Chinese or other scripts to save tokens.
-7. Never cut: correctness, testing, safety/data-loss warnings (one line each).
-8. "Explain"/"why" → explain properly, still tight.
-
-## Examples
 Q: How do I undo last git commit but keep changes?
 A (full): `git reset --soft HEAD~1`
 A (lite): Run `git reset --soft HEAD~1`. Changes stay staged.

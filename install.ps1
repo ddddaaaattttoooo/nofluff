@@ -9,13 +9,15 @@ function Add-Rules($Name, $Dir, $Cmd, $File) {
   $found = (Test-Path $Dir) -or ($Cmd -and (Get-Command $Cmd -ErrorAction SilentlyContinue))
   if (-not $found) { return }
   $script:n++
-  if ((Test-Path $File) -and (Select-String -Path $File -Pattern '^# nofluff' -Quiet)) {
-    Write-Host "skip  $Name (already has nofluff)"; return
-  }
   New-Item -ItemType Directory -Force -Path (Split-Path $File) | Out-Null
-  $pre = if ((Test-Path $File) -and (Get-Item $File).Length -gt 0) { "`n`n" } else { '' }
-  [IO.File]::AppendAllText($File, $pre + $Rules, (New-Object Text.UTF8Encoding $false))
-  Write-Host "added $Name -> $File"
+  $old = if (Test-Path $File) { [IO.File]::ReadAllText($File) } else { '' }
+  $rest = [regex]::Replace($old, "(?ms)^# nofluff.*?^(<!-- /nofluff -->|- English or the user's language\.[^\n]*)\n?", '')
+  if ($rest -match '(?m)^# nofluff') { Write-Host "skip  $Name (its nofluff text was edited: $File)"; return }
+  $was = if ($rest -ne $old) { 'updated' } else { 'added' }
+  $rest = $rest.TrimEnd()
+  $pre = if ($rest) { $rest + "`n`n" } else { '' }
+  [IO.File]::WriteAllText($File, $pre + $Rules, (New-Object Text.UTF8Encoding $false))
+  Write-Host "$was $Name -> $File"
 }
 
 Add-Rules 'Codex'       "$H\.codex"              'codex'    "$H\.codex\AGENTS.md"

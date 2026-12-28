@@ -15,14 +15,18 @@ n=0
 
 add() { # name, detect dir, detect cmd, target file
   if [ -d "$2" ] || { [ -n "$3" ] && command -v "$3" >/dev/null 2>&1; }; then
+    mkdir -p "$(dirname "$4")"
+    was=added
     if [ -f "$4" ] && grep -q '^# nofluff' "$4"; then
-      echo "skip  $1 (already has nofluff)"
-    else
-      mkdir -p "$(dirname "$4")"
-      [ -s "$4" ] && printf '\n\n' >> "$4"
-      printf '%s\n' "$RULES" >> "$4"
-      echo "added $1 -> $4"
+      if ! awk '/^# nofluff/{on=1} on&&(/^<!-- \/nofluff -->/||/^- English or the user.s language\./){ok=1} END{exit !ok}' "$4"; then
+        echo "skip  $1 (its nofluff text was edited: $4)"; n=$((n+1)); return
+      fi
+      rest=$(awk '/^# nofluff/&&!done{on=1} !on{print} on&&(/^<!-- \/nofluff -->/||/^- English or the user.s language\./){on=0;done=1}' "$4")
+      printf '%s' "$rest" > "$4"; was=updated
     fi
+    [ -s "$4" ] && printf '\n\n' >> "$4"
+    printf '%s\n' "$RULES" >> "$4"
+    echo "$was $1 -> $4"
     n=$((n+1))
   fi
 }

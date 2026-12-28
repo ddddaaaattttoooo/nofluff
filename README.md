@@ -14,7 +14,7 @@ The work stays just as good. Only the padding goes.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.3.0-161616?style=flat-square" alt="version 1.3.0">
+  <img src="https://img.shields.io/badge/version-1.4.0-161616?style=flat-square" alt="version 1.4.0">
   <img src="https://img.shields.io/badge/license-MIT-161616?style=flat-square" alt="MIT license">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-FF4D2E?style=flat-square" alt="Claude Code plugin">
 </p>
@@ -51,9 +51,9 @@ git reset --soft HEAD~1
 
 - **Answer first.** No intro, recap, sign-off or "hope this helps".
 - **One best option**, with the exact command, value or path.
-- **Small code changes:** minimal diffs, not whole files.
+- **Least code that works:** skips what isn't needed, reuses what's there, prefers built-ins, then writes the shortest full solution. Changed lines, not whole files.
 - **Lean tool use:** targeted reads, no re-reads, batched calls, quiet command output, no needless subagents.
-- **Never cuts what matters:** correctness, tests and safety warnings stay.
+- **Never cuts what matters:** correctness, input checks, security, tests and safety warnings stay.
 - **Your language.** English or whatever you write in. No switching languages to save tokens.
 
 ## Install
@@ -103,7 +103,7 @@ The rules are plain text, so they work anywhere that takes custom instructions (
 | GitHub Copilot | [`rules/copilot-instructions.md`](rules/copilot-instructions.md) | `.github/copilot-instructions.md` in your project |
 | ChatGPT and other chat apps | [`rules/prompt.txt`](rules/prompt.txt) | Custom instructions / system prompt |
 
-Or one line installs it into every tool it finds (Codex, opencode, Gemini CLI, Antigravity, Windsurf). Adds to your existing rules, skips tools that already have nofluff.
+Or one line installs it into every tool it finds (Codex, opencode, Gemini CLI, Antigravity, Windsurf). Keeps your existing rules. Run it again to update nofluff.
 
 Linux / macOS:
 ```bash
@@ -118,7 +118,7 @@ irm https://raw.githubusercontent.com/ddddaaaattttoooo/nofluff/main/install.ps1 
 
 | Part | Job |
 |---|---|
-| `SessionStart` hook | Loads the rules (under 50 words) |
+| `SessionStart` hook | Loads the rules (about 250 tokens) |
 | `UserPromptSubmit` hook | A one-line reminder of the current mode each turn, so long sessions don't drift |
 | `nofluff` skill | Kicks in when you say "be short", "save tokens", "tldr" |
 | `nofluff` output style | Same rules as an output style (`/output-style nofluff`) |
