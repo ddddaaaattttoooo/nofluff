@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/banner.svg" width="820" alt="nofluff: No bluff. No fluff.">
+  <img src="assets/logo.png" width="560" alt="nofluff">
 </p>
 
 <p align="center">
-A Claude Code plugin that cuts Claude's output tokens: short answers, small diffs, no filler.<br>
-The work stays just as good. Only the padding goes.
+Makes Claude shut up and give you the answer.<br>
+Less tokens, less code, same work.
 </p>
 
 <p align="center">
@@ -12,14 +12,6 @@ The work stays just as good. Only the padding goes.
   <a href="https://ko-fi.com/ddddaaaattttoooo"><img src="https://img.shields.io/badge/Support-on%20Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Support nofluff on Ko-fi"></a>
   <a href="https://discord.gg/gr4uwUyYTG"><img alt="Join the Discord" src="https://img.shields.io/badge/Join-on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" /></a>
 </p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/version-1.4.0-161616?style=flat-square" alt="version 1.4.0">
-  <img src="https://img.shields.io/badge/license-MIT-161616?style=flat-square" alt="MIT license">
-  <img src="https://img.shields.io/badge/Claude%20Code-plugin-FF4D2E?style=flat-square" alt="Claude Code plugin">
-</p>
-
----
 
 ## Before / after
 
@@ -49,12 +41,11 @@ git reset --soft HEAD~1
 
 ## What it does
 
-- **Answer first.** No intro, recap, sign-off or "hope this helps".
-- **One best option**, with the exact command, value or path.
-- **Least code that works:** skips what isn't needed, reuses what's there, prefers built-ins, then writes the shortest full solution. Changed lines, not whole files.
-- **Lean tool use:** targeted reads, no re-reads, batched calls, quiet command output, no needless subagents.
-- **Never cuts what matters:** correctness, input checks, security, tests and safety warnings stay.
-- **Your language.** English or whatever you write in. No switching languages to save tokens.
+- Answer first. No "Great question!", no recap, no "hope this helps".
+- One option, the best one, with the exact command.
+- The least code that works. It reuses what you already have before writing anything new.
+- Reads less and prints less while it works, because that costs tokens too.
+- It doesn't cut security, input checks, tests or warnings.
 
 ## Install
 
@@ -63,21 +54,21 @@ git reset --soft HEAD~1
 /plugin install nofluff@nofluff
 ```
 
-Restart Claude Code. It starts on `full`.
+Restart Claude Code and that's it. It starts on `full`.
 
 ## Modes
 
 | Command | Style |
 |---|---|
 | `/nofluff lite` | Short plain sentences, three at most |
-| `/nofluff full` | Fragments, no filler, 1–2 lines of prose *(default)* |
+| `/nofluff full` | Fragments, no filler, 1-2 lines of prose *(default)* |
 | `/nofluff ultra` | Symbols and abbreviations, one line of prose |
 | `/nofluff off` | Normal Claude |
 | `/nofluff` | Show the current mode |
 
 The mode is saved in `~/.claude/nofluff-mode` and stays across sessions.
 
-## Session savings
+## Long chats
 
 | Command | Does |
 |---|---|
@@ -85,11 +76,23 @@ The mode is saved in `~/.claude/nofluff-mode` and stays across sessions.
 | `/nofluff-note <fact>` | Remembers a project fact (no fact: Claude picks up to 5) |
 | `/nofluff-forget [all]` | Deletes the handoff (and notes with `all`) |
 
-Notes live in `~/.claude/nofluff/<project>/`, never in your repo, and load at session start (1500 chars max each). Claude suggests `/nofluff-save` + `/clear` when the topic changes, or when the context passes 80k tokens (it's resent with every message, so this is what burns usage limits). Change the threshold with the `NOFLUFF_CTX_WARN` env var.
+Claude Code sends the whole chat again with every message, so long chats eat your limits. nofluff tells you when it's time to save and clear (80k tokens, change it with `NOFLUFF_CTX_WARN`). Notes stay in `~/.claude/nofluff/`, never in your repo.
 
 ## Other AI tools
 
-The rules are plain text, so they work anywhere that takes custom instructions (no `/nofluff` modes there).
+It's just text, so it works anywhere. This puts it in every tool it finds (Codex, opencode, Gemini CLI, Antigravity, Windsurf) and keeps the rules you already have. Run it again to update.
+
+Linux / macOS:
+```bash
+curl -fsSL https://raw.githubusercontent.com/ddddaaaattttoooo/nofluff/main/install.sh | sh
+```
+Windows (PowerShell):
+```powershell
+irm https://raw.githubusercontent.com/ddddaaaattttoooo/nofluff/main/install.ps1 | iex
+```
+
+<details>
+<summary>Do it by hand, or use it in Cursor, Zed, Copilot or ChatGPT</summary>
 
 | Tool | Copy | To (all projects) |
 |---|---|---|
@@ -103,35 +106,17 @@ The rules are plain text, so they work anywhere that takes custom instructions (
 | GitHub Copilot | [`rules/copilot-instructions.md`](rules/copilot-instructions.md) | `.github/copilot-instructions.md` in your project |
 | ChatGPT and other chat apps | [`rules/prompt.txt`](rules/prompt.txt) | Custom instructions / system prompt |
 
-Or one line installs it into every tool it finds (Codex, opencode, Gemini CLI, Antigravity, Windsurf). Keeps your existing rules. Run it again to update nofluff.
-
-Linux / macOS:
-```bash
-curl -fsSL https://raw.githubusercontent.com/ddddaaaattttoooo/nofluff/main/install.sh | sh
-```
-Windows (PowerShell):
-```powershell
-irm https://raw.githubusercontent.com/ddddaaaattttoooo/nofluff/main/install.ps1 | iex
-```
+</details>
 
 ## How it works
 
-| Part | Job |
-|---|---|
-| `SessionStart` hook | Loads the rules (about 250 tokens) |
-| `UserPromptSubmit` hook | A one-line reminder of the current mode each turn, so long sessions don't drift |
-| `nofluff` skill | Kicks in when you say "be short", "save tokens", "tldr" |
-| `nofluff` output style | Same rules as an output style (`/output-style nofluff`) |
+A hook loads the rules when you start Claude Code (about 250 tokens). Another one adds a one-line reminder to each message, so it doesn't forget halfway through a long chat. That's the whole thing.
 
-## Extra savings (optional)
-
-In `~/.claude/settings.json`:
+Want to save even more? Put this in `~/.claude/settings.json`:
 
 ```json
 { "env": { "MAX_THINKING_TOKENS": "8000", "BASH_MAX_OUTPUT_LENGTH": "8000" } }
 ```
-
-Also: `/compact` in long sessions, `/clear` between tasks.
 
 ## License
 
