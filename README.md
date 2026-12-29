@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-Makes Claude shut up and give you the answer.<br>
-Less tokens, less code, same work.
+Straight answers from Claude, without the filler.<br>
+Fewer tokens, less code, the same work.
 </p>
 
 <p align="center">
@@ -12,6 +12,8 @@ Less tokens, less code, same work.
   <a href="https://ko-fi.com/ddddaaaattttoooo"><img src="https://img.shields.io/badge/Support-on%20Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Support nofluff on Ko-fi"></a>
   <a href="https://discord.gg/gr4uwUyYTG"><img alt="Join the Discord" src="https://img.shields.io/badge/Join-on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" /></a>
 </p>
+
+> **New:** nofluff has a new logo and a simpler page. The plugin works the same as before.
 
 ## Before / after
 
@@ -54,7 +56,7 @@ git reset --soft HEAD~1
 /plugin install nofluff@nofluff
 ```
 
-Restart Claude Code and that's it. It starts on `full`.
+Restart Claude Code and it's ready. It starts on `full`.
 
 ## Modes
 
@@ -110,7 +112,7 @@ irm https://raw.githubusercontent.com/ddddaaaattttoooo/nofluff/main/install.ps1 
 
 ## How it works
 
-A hook loads the rules when you start Claude Code (about 250 tokens). Another one adds a one-line reminder to each message, so it doesn't forget halfway through a long chat. That's the whole thing.
+A hook loads the rules when you start Claude Code (about 250 tokens). Another one adds a one-line reminder to each message, so it doesn't forget halfway through a long chat. There is nothing else to it.
 
 Want to save even more? Put this in `~/.claude/settings.json`:
 
@@ -120,4 +122,4 @@ Want to save even more? Put this in `~/.claude/settings.json`:
 
 ## License
 
-[MIT](LICENSE) © Dato Datukishvili
+[MIT](LICENSE) © Dato Datukishvili (ddddaaaattttoooo)
