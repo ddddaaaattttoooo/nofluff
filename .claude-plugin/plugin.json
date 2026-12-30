@@ -1,6 +1,6 @@
 {
   "name": "nofluff",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Cuts Claude's output tokens. Short answers, short code, same quality. No filler.",
   "author": { "name": "Dato Datukishvili (ddddaaaattttoooo)", "url": "https://github.com/ddddaaaattttoooo" },
   "homepage": "https://github.com/ddddaaaattttoooo/nofluff",

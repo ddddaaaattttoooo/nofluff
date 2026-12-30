@@ -18,8 +18,14 @@ if [ "$1" = short ]; then
   fi
   exit 0
 fi
-D="$(bash "$(dirname "$0")/notes-dir.sh")"
-for f in notes.md handoff.md; do [ -s "$D/$f" ] && { echo "[nofluff $f]"; head -c 1500 "$D/$f"; echo; }; done
+[ -t 0 ] || I="$(grep -o '"session_id" *: *"[^"]*"' | cut -d'"' -f4 | tr -cd 'a-zA-Z0-9-')"
+D="$(CLAUDE_CODE_SESSION_ID="$I" bash "$(dirname "$0")/notes-dir.sh")"
+if [ -n "$I" ]; then
+  N="$(dirname "$D")"; mkdir -p "$N"; find "$N" -maxdepth 1 -name '.start-*' -mtime +30 -delete
+  [ -e "$N/.start-$I" ] || echo "$D" > "$N/.start-$I"
+fi
+[ -s "$D/handoff.md" ] && { echo "[nofluff handoff.md]"; head -c 1500 "$D/handoff.md"; echo; }
+[ -s "$D/notes.md" ] && echo "[nofluff notes: $D/notes.md, read only if the task needs project facts]"
 cat <<R
 nofluff:$M. $S
 - Reply: answer first, 1-2 lines, fragments OK. No intro, recap, sign-off, offers or narration. Explain only when asked.
@@ -29,5 +35,5 @@ nofluff:$M. $S
 - Never cut: what was asked, reading the code first, checks on outside input, handling errors that lose data, security, accessibility, one small test for tricky logic, one-line safety warnings.
 - Tools: search before reading, read only needed lines, no re-reads, batch calls, quiet short output, no subagents or todo lists for small tasks.
 - User's language only.
-- Done -> one line: result + anything the user must do. Topic changed -> "/nofluff-save then /clear". Use nofluff notes instead of re-exploring.
+- Done -> one line: result + anything the user must do. Topic changed -> "/nofluff-save then /clear". To catch up use only the nofluff handoff: never open old chats, transcripts or git history unless asked or the task needs it.
 R
